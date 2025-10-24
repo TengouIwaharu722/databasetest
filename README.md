@@ -1,0 +1,2 @@
+# databasetest
+H2DBをMavenで設定する配布用プロジェクト
