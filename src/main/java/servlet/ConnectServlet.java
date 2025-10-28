@@ -35,14 +35,6 @@ public class ConnectServlet extends HttpServlet {
 		dataFolderPath = context.getRealPath("/data");
 		System.out.println(dataFolderPath);
 
-//		if (dataFolderPath != null) {
-//			//フォルダーがなければ作成
-//      File dataDir = new File(dataFolderPath);
-//      if (!dataDir.exists()) {
-//          dataDir.mkdirs(); 
-//      }
-//		}
-
 		try (Connection conn = DBManager.getConnection(); Statement stmt = conn.createStatement()) {
 
 			String sql = "CREATE TABLE IF NOT EXISTS users (" + "id INT PRIMARY KEY AUTO_INCREMENT, " + "name VARCHAR(100), "
