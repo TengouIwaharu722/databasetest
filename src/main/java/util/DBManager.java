@@ -1,5 +1,4 @@
 package util;
-
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -9,13 +8,11 @@ import com.zaxxer.hikari.HikariDataSource;
 import servlet.ConnectServlet;
 
 /**
- * コネクションプール（Hikari）を使った 接続マネージャ
- * HikariはMavenで設定。
+ * コネクションプール（Hikari）を使った 
+ * 接続マネージャHikariはMavenで設定。
  */
 public class DBManager {
 	
-	// メモリ保存
-	//final static String JDBC_URL = "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1";
 	final static String DB_USER = "sa";		//DBの接続ID
 	final static String DB_PASS = "";			//DBの接続パスワード
 	private static HikariDataSource dataSource;
@@ -24,9 +21,10 @@ public class DBManager {
 
 				try {
 			
-			    System.out.println("dbPath"+	ConnectServlet.dataFolderPath);					
+			    System.out.println("jdbc:h2:file:"+	ConnectServlet.dataFolderPath+"\"/inputdb");					
 						HikariConfig config = new HikariConfig();
-						config.setJdbcUrl("jdbc:h2:file:" + ConnectServlet.dataFolderPath + "/inputdb");
+						config.setJdbcUrl("jdbc:h2:file:" + ConnectServlet.dataFolderPath + 
+								"/inputdb");
 						config.setUsername(DB_USER);
 						config.setPassword(DB_PASS);
 						config.setDriverClassName("org.h2.Driver");
@@ -42,7 +40,8 @@ public class DBManager {
 	// 接続
 	public static Connection getConnection() throws SQLException {
 		if (dataSource == null) {
-      throw new IllegalStateException("HikariCPの初期化に失敗しています。dataSourceがnullです。");
+      throw new IllegalStateException("HikariCPの初期化に失敗しています。"
+      		+ "dataSourceがnullです。");
 		}
 		return dataSource.getConnection();
 	}

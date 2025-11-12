@@ -33,8 +33,8 @@ public class ConnectServlet extends HttpServlet {
 		ServletContext context = getServletContext();
 		// dataフォルダをつけてパス作成
 		dataFolderPath = context.getRealPath("/data");
-		System.out.println(dataFolderPath);
 
+		//DB接続オブジェクトconnでSQL実行オブジェクトstmlを作成
 		try (Connection conn = DBManager.getConnection(); Statement stmt = conn.createStatement()) {
 
 			String sql = "CREATE TABLE IF NOT EXISTS users (" + "id INT PRIMARY KEY AUTO_INCREMENT, " + "name VARCHAR(100), "
@@ -110,8 +110,5 @@ public class ConnectServlet extends HttpServlet {
 			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/result.jsp");
 			dispatcher.forward(request, response);
 		}
-		
-
 	}
-
 }
